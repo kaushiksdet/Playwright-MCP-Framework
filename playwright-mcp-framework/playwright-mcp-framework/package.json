@@ -1,0 +1,55 @@
+{
+  "name": "playwright-mcp-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive Playwright + MCP test framework covering Functional, Performance, API, Accessibility, and Security testing",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:functional": "playwright test tests/functional/ --reporter=html",
+    "test:performance": "playwright test tests/performance/ --reporter=html",
+    "test:api": "playwright test tests/api/ --reporter=html",
+    "test:accessibility": "playwright test tests/accessibility/ --reporter=html",
+    "test:security": "playwright test tests/security/ --reporter=html",
+    "test:all": "playwright test --reporter=html,json,line",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "lint": "eslint tests/ utils/ --ext .js",
+    "mcp:start": "node mcp/server.js",
+    "agents": "node run-agents.js",
+    "agents:functional": "node run-agents.js \"Test all functional UI scenarios\" $BASE_URL",
+    "agents:performance": "node run-agents.js \"Run performance and Core Web Vitals checks\" $BASE_URL",
+    "agents:security": "node run-agents.js \"Run OWASP security checks\" $BASE_URL",
+    "agents:accessibility": "node run-agents.js \"Run WCAG 2.1 accessibility audit\" $BASE_URL",
+    "agents:api": "node run-agents.js \"Validate all API endpoints\" $BASE_URL",
+    "agents:full": "node run-agents.js \"Run full regression covering all test types\" $BASE_URL",
+    "test:agents": "playwright test tests/agents/ --reporter=html"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.8.2",
+    "@playwright/test": "^1.42.0",
+    "eslint": "^8.56.0",
+    "lighthouse": "^11.4.0",
+    "playwright": "^1.42.0"
+  },
+  "keywords": [
+    "playwright",
+    "mcp",
+    "testing",
+    "automation",
+    "performance",
+    "accessibility",
+    "security",
+    "api-testing"
+  ],
+  "author": "QA Engineering Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
